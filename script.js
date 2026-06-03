@@ -17,7 +17,7 @@ const moviesData = [
         description: '一个小混混立志成为黑道大哥，却意外卷入江湖恩怨，最终成为一代武学宗师。',
         review: '能力越大，责任越大',
         tagline: '天下武功，无坚不摧',
-        poster: 'https://neeko-copilot.bytedance.net/api/text2image?prompt=kung%20fu%20movie%20scene%20white%20dress%20kick%20action%20hong%20kong%20comedy%20vintage%20style&image_size=portrait_4_3',
+        poster: 'https://picsum.photos/seed/kungfu/400/600',
         popularity: 99
     },
     {
@@ -32,7 +32,7 @@ const moviesData = [
         description: '至尊宝为救白晶晶穿越五百年，遇到紫霞仙子，上演一段爱恨交织的经典爱情故事。',
         review: '我的意中人是盖世英雄',
         tagline: '爱你一万年',
-        poster: 'https://neeko-copilot.bytedance.net/api/text2image?prompt=chinese%20classic%20movie%20poster%20moonlight%20treasure%20box%20vintage%20hong%20kong%20style%20retro%20cinematic&image_size=portrait_4_3',
+        poster: 'https://picsum.photos/seed/odyssey/400/600',
         popularity: 98
     },
     {
@@ -47,7 +47,7 @@ const moviesData = [
         description: '一个热爱演戏的跑龙套演员尹天仇，在追求梦想的路上经历种种挫折与感动。',
         review: '我养你啊',
         tagline: '努力！奋斗！',
-        poster: 'https://neeko-copilot.bytedance.net/api/text2image?prompt=romantic%20comedy%20movie%20scene%20school%20uniform%20couple%20hong%20kong%20cinema%20vintage&image_size=portrait_4_3',
+        poster: 'https://picsum.photos/seed/comedyking/400/600',
         popularity: 97
     },
     {
@@ -62,7 +62,7 @@ const moviesData = [
         description: '江南四大才子之首唐伯虎，为追求华府丫鬟秋香，混入华府当仆人。',
         review: '风华绝代，万人敬仰',
         tagline: '别人笑我太疯癫',
-        poster: 'https://neeko-copilot.bytedance.net/api/text2image?prompt=chinese%20ancient%20scholar%20costume%20holding%20chicken%20leg%20comedy%20movie%20vintage%20hong%20kong&image_size=portrait_4_3',
+        poster: 'https://picsum.photos/seed/scholar/400/600',
         popularity: 96
     },
     {
@@ -77,7 +77,7 @@ const moviesData = [
         description: '包龙星从九品芝麻官一路逆袭，为戚秦氏翻案，与贪官污吏斗智斗勇。',
         review: '贪官要奸，清官要更奸',
         tagline: '我全都要',
-        poster: 'https://neeko-copilot.bytedance.net/api/text2image?prompt=chinese%20ancient%20judge%20costume%20hat%20comedy%20movie%20poster%20vintage%20hong%20kong%20style&image_size=portrait_4_3',
+        poster: 'https://picsum.photos/seed/judge/400/600',
         popularity: 95
     },
     {
@@ -92,7 +92,7 @@ const moviesData = [
         description: '少林弟子星将少林功夫融入足球，组建球队参加全国足球大赛。',
         review: '人没有梦想，和咸鱼有什么区别',
         tagline: '黄金右脚',
-        poster: 'https://neeko-copilot.bytedance.net/api/text2image?prompt=soccer%20sports%20movie%20shaolin%20kung%20fu%20action%20comedy%20dynamic%20scene&image_size=portrait_4_3',
+        poster: 'https://picsum.photos/seed/soccer/400/600',
         popularity: 94
     },
     {
@@ -107,7 +107,7 @@ const moviesData = [
         description: '食神史蒂芬·周被徒弟陷害后跌落谷底，最终凭借一碗叉烧饭东山再起。',
         review: '只要用心，人人都是食神',
         tagline: '黯然销魂饭',
-        poster: 'https://neeko-copilot.bytedance.net/api/text2image?prompt=cooking%20chef%20gourmet%20food%20comedy%20movie%20hong%20kong%20vintage%20style&image_size=portrait_4_3',
+        poster: 'https://picsum.photos/seed/cookery/400/600',
         popularity: 93
     },
     {
@@ -122,7 +122,7 @@ const moviesData = [
         description: '国产特工凌凌漆奉命调查恐龙骨架被盗案，上演一出出荒诞搞笑的戏码。',
         review: '就算是一条内裤，一张卫生纸都有它的用处',
         tagline: '猪肉王子',
-        poster: 'https://neeko-copilot.bytedance.net/api/text2image?prompt=spy%20agent%20comedy%20movie%20gun%20action%20hong%20kong%20vintage%20style&image_size=portrait_4_3',
+        poster: 'https://picsum.photos/seed/spy/400/600',
         popularity: 92
     }
 ];
