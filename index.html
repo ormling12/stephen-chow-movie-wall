@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>周星驰经典电影墙 - 致敬喜剧之王</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 头部区域 -->
+    <header class="header">
+        <div class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">周星驰经典电影墙</h1>
+                <p class="hero-subtitle">笑中带泪，致敬喜剧之王</p>
+            </div>
+            <div class="hero-avatar"></div>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <!-- 筛选和搜索区域 -->
+        <div class="filter-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="搜索电影名称...">
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="comedy">无厘头</button>
+                <button class="filter-btn" data-filter="action">功夫</button>
+            </div>
+            <div class="sort-select">
+                <select id="sortSelect">
+                    <option value="popularity">热度排序</option>
+                    <option value="rating">评分排序</option>
+                    <option value="year">年份排序</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 电影卡片网格 -->
+        <div class="movies-grid" id="moviesGrid">
+            <!-- 加载状态 -->
+            <div class="loading" id="loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>加载中...</p>
+            </div>
+        </div>
+
+        <!-- 收藏列表 -->
+        <div class="favorites-section" id="favoritesSection" style="display: none;">
+            <h2 class="section-title">我的收藏</h2>
+            <div class="movies-grid" id="favoritesGrid"></div>
+            <p class="empty-favorites" id="emptyFavorites" style="display: none;">暂无收藏的电影</p>
+        </div>
+    </main>
+
+    <!-- 底部区域 -->
+    <footer class="footer">
+        <p>&copy; 2024 电影推荐墙 | 探索精彩影视</p>
+    </footer>
+
+    <!-- 电影详情弹窗 -->
+    <div class="modal-overlay" id="modalOverlay" style="display: none;">
+        <div class="modal" id="modal">
+            <span class="close-btn" id="closeBtn">&times;</span>
+            <div class="modal-content">
+                <div class="modal-poster">
+                    <img id="modalPoster" src="" alt="电影海报">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalTitle">电影标题</h2>
+                    <div class="modal-meta">
+                        <span class="rating" id="modalRating">0.0</span>
+                        <span class="year" id="modalYear">2024</span>
+                        <span class="genre" id="modalGenre">类型</span>
+                    </div>
+                    <p class="modal-director" id="modalDirector">导演：</p>
+                    <p class="modal-description" id="modalDescription">电影简介...</p>
+                    <div class="modal-review">
+                        <h3><i class="fas fa-star"></i> 感受分享</h3>
+                        <p id="modalReview">观影感受...</p>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary" id="addToFavorites">
+                            <i class="fas fa-heart"></i> 收藏
+                        </button>
+                        <button class="btn btn-secondary" id="shareMovie">
+                            <i class="fas fa-share-alt"></i> 分享
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 画廊预览弹窗 -->
+    <div class="gallery-overlay" id="galleryOverlay" style="display: none;">
+        <span class="gallery-close" id="galleryClose">&times;</span>
+        <button class="gallery-prev" id="galleryPrev"><i class="fas fa-chevron-left"></i></button>
+        <button class="gallery-next" id="galleryNext"><i class="fas fa-chevron-right"></i></button>
+        <img class="gallery-image" id="galleryImage" src="" alt="电影海报大图">
+    </div>
+
+    <!-- Toast通知 -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
