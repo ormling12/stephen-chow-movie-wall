@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历 - 老鱼 | AI技术岗位</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #f59e0b;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-color: #ffffff;
+            --bg-section: #f9fafb;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+            background-color: var(--bg-section);
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        .resume-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--bg-color);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* 头部信息 */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .avatar {
+            position: relative;
+            z-index: 1;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .title {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            font-size: 0.9rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .contact-item i {
+            width: 16px;
+        }
+
+        /* 主内容区域 */
+        .main-content {
+            padding: 60px 40px 40px;
+        }
+
+        /* 章节样式 */
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        /* 教育经历 */
+        .education-item, .experience-item {
+            margin-bottom: 20px;
+        }
+
+        .education-header, .experience-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .institution, .company {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .degree, .position {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .date {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .education-content, .experience-content {
+            padding-left: 20px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .education-content p, .experience-content p {
+            margin-bottom: 8px;
+        }
+
+        /* 专业技能 */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-item {
+            background: var(--bg-section);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .skill-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .skill-title i {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+        }
+
+        .skill-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* 工作经历 */
+        .experience-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .experience-content li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .experience-content li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* 项目经历 */
+        .project-item {
+            background: var(--bg-section);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .project-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .project-role {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        .project-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .project-content li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .project-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .keywords {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .keyword {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        /* 底部 */
+        .footer {
+            background: var(--bg-section);
+            padding: 20px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .resume-container {
+                margin: 20px 15px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .name {
+                font-size: 1.8rem;
+            }
+
+            .contact-info {
+                gap: 12px;
+            }
+
+            .main-content {
+                padding: 50px 20px 30px;
+            }
+
+            .education-header, .experience-header {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="resume-container">
+        <!-- 头部信息 -->
+        <div class="header">
+            <div class="avatar">鱼</div>
+            <h1 class="name">老鱼</h1>
+            <p class="title">求职意向：人工智能相关技术岗（AI 算法助理 / 人工智能开发、AI 应用运维）</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>15372232131</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>3072323235@qq.com</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 教育经历 -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i>
+                    教育经历
+                </h2>
+                <div class="education-item">
+                    <div class="education-header">
+                        <div>
+                            <span class="institution">XX 大学</span>
+                            <span class="degree"> | 计算机科学与技术 | 非全日制本科</span>
+                        </div>
+                        <span class="date">2021.09-2022.06</span>
+                    </div>
+                    <div class="education-content">
+                        <p><strong>主修课程：</strong>人工智能基础、Python 编程、机器学习原理、数据结构、数据库原理，夯实 AI 底层理论基础知识。</p>
+                    </div>
+                </div>
+                <div class="education-item">
+                    <div class="education-header">
+                        <div>
+                            <span class="institution">XXX 学院（杭州）</span>
+                        </div>
+                    </div>
+                    <div class="education-content">
+                        <p>系统修习大数据处理、深度学习入门等配套课程，自主完成 AI 小型实训作业。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 专业技能 -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-code"></i>
+                    专业技能
+                </h2>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <div class="skill-title">
+                            <i class="fas fa-laptop-code"></i>
+                            编程开发
+                        </div>
+                        <div class="skill-description">
+                            熟练使用 Python 进行 AI 脚本开发，掌握 Pandas、NumPy 数据处理框架，利用 Matplotlib 完成数据集可视化，独立编写 30+ 数据清洗与简易模型测试代码。
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-title">
+                            <i class="fas fa-brain"></i>
+                            AI 模型应用
+                        </div>
+                        <div class="skill-description">
+                            精通主流开源大模型本地部署微调，熟练使用 LangChain 搭建知识库问答应用，落地 5 套轻量化 AI 提示词工程方案。
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-title">
+                            <i class="fas fa-database"></i>
+                            数据处理
+                        </div>
+                        <div class="skill-description">
+                            可独立完成结构化、非结构化数据标注与预处理，单次处理数据集最高 10 万条，数据规整准确率 96% 以上。
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-title">
+                            <i class="fas fa-server"></i>
+                            工具与运维
+                        </div>
+                        <div class="skill-description">
+                            掌握 Linux 基础操作、MySQL 数据库运维，了解 PyTorch、TensorFlow 基础使用，适配 AI 项目环境部署调试。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 工作经历 -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-briefcase"></i>
+                    工作经历
+                </h2>
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <span class="company">XXX 互联网有限公司</span>
+                            <span class="position"> | 技术人员（杭州）</span>
+                        </div>
+                        <span class="date">2023.02-2023.04</span>
+                    </div>
+                    <div class="experience-content">
+                        <p>隶属人工智能事业部，配合团队落地 AI 落地类项目：</p>
+                        <ul>
+                            <li>数据优化：负责 AI 训练数据集清洗与标注，优化原始脏数据规则，减少无效训练数据 22%，助力模型测试精度提升 7%；</li>
+                            <li>团队协作：协同 5 人技术小组完成行业 AI 试用版调试，对接产品需求迭代提示词，按期完成 3 轮版本上线；</li>
+                            <li>问题攻坚：排查模型推理卡顿、接口报错等故障 10 余项，优化调用逻辑，AI 接口响应平均耗时缩短 18%；</li>
+                            <li>技能成长：在职期间自学轻量化模型蒸馏技术，考取 AI 应用工程师相关实训证书，掌握企业级 AI 项目落地流程。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目经历 -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-folder-open"></i>
+                    项目经历
+                </h2>
+                <div class="project-item">
+                    <div class="project-header">
+                        <span class="project-name">行业知识库 AI 问答系统项目（杭州）</span>
+                        <span class="project-role">项目组员</span>
+                    </div>
+                    <div class="project-content">
+                        <ul>
+                            <li>参与行业文档素材爬取、文本拆分与向量库入库，整理行业资料 2 万+篇，搭建专属向量知识库；</li>
+                            <li>基于开源大模型搭配 LangChain 框架，优化检索问答逻辑，问答答案准确率由 75% 提升至 89%；</li>
+                            <li>配合前端完成接口联调，优化 AI 问答交互逻辑，项目顺利交付内部试用，支撑公司内部智能咨询场景落地。</li>
+                        </ul>
+                        <div class="keywords">
+                            <span class="keyword">大模型微调</span>
+                            <span class="keyword">向量数据库</span>
+                            <span class="keyword">RAG 检索</span>
+                            <span class="keyword">提示词优化</span>
+                            <span class="keyword">数据集处理</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            <p>感谢您的阅读，期待与您的交流！</p>
+        </div>
+    </div>
+</body>
+</html>
