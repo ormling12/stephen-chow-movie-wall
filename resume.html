@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>个人简历 - 老鱼 | AI技术岗位</title>
+    <title>老鱼 - 个人简历</title>
     <style>
         * {
             margin: 0;
@@ -29,9 +29,95 @@
             color: var(--text-primary);
         }
 
+        /* 返回顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            display: none;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .back-to-top:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        /* 页面进度条 */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            z-index: 1001;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
         .resume-container {
             max-width: 900px;
-            margin: 40px auto;
+            margin: 80px auto 40px;
             background: var(--bg-color);
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
             border-radius: 12px;
@@ -284,6 +370,44 @@
             font-size: 0.8rem;
         }
 
+        /* 证书荣誉 */
+        .certification-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .certification-item {
+            background: var(--bg-section);
+            padding: 12px 20px;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .certification-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .certification-issuer {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* 个人评价 */
+        .self-assessment {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(245, 158, 11, 0.1) 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .self-assessment p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
         /* 底部 */
         .footer {
             background: var(--bg-section);
@@ -293,10 +417,27 @@
             font-size: 0.9rem;
         }
 
+        .footer-links {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
         /* 响应式设计 */
         @media (max-width: 768px) {
             .resume-container {
-                margin: 20px 15px;
+                margin: 70px 15px 20px;
             }
 
             .header {
@@ -323,17 +464,60 @@
             .skills-grid {
                 grid-template-columns: 1fr;
             }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .nav-brand span {
+                display: none;
+            }
         }
     </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <!-- 进度条 -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- 返回顶部 -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-user-circle"></i>
+                <span>个人简历</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#education">教育经历</a></li>
+                <li><a href="#skills">专业技能</a></li>
+                <li><a href="#experience">工作经历</a></li>
+                <li><a href="#projects">项目经历</a></li>
+                <li><a href="index.html" target="_blank">电影墙</a></li>
+            </ul>
+        </div>
+    </nav>
+
     <div class="resume-container">
         <!-- 头部信息 -->
         <div class="header">
             <div class="avatar">鱼</div>
             <h1 class="name">老鱼</h1>
-            <p class="title">求职意向：人工智能相关技术岗（AI 算法助理 / 人工智能开发、AI 应用运维）</p>
+            <p class="title">求职意向：人工智能相关技术岗（AI算法助理 / 人工智能开发、AI应用运维）</p>
             <div class="contact-info">
                 <div class="contact-item">
                     <i class="fas fa-phone"></i>
@@ -343,13 +527,17 @@
                     <i class="fas fa-envelope"></i>
                     <span>3072323235@qq.com</span>
                 </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>杭州</span>
+                </div>
             </div>
         </div>
 
         <!-- 主内容区域 -->
         <div class="main-content">
             <!-- 教育经历 -->
-            <div class="section">
+            <div id="education" class="section">
                 <h2 class="section-title">
                     <i class="fas fa-graduation-cap"></i>
                     教育经历
@@ -357,29 +545,29 @@
                 <div class="education-item">
                     <div class="education-header">
                         <div>
-                            <span class="institution">XX 大学</span>
+                            <span class="institution">XX大学</span>
                             <span class="degree"> | 计算机科学与技术 | 非全日制本科</span>
                         </div>
                         <span class="date">2021.09-2022.06</span>
                     </div>
                     <div class="education-content">
-                        <p><strong>主修课程：</strong>人工智能基础、Python 编程、机器学习原理、数据结构、数据库原理，夯实 AI 底层理论基础知识。</p>
+                        <p><strong>主修课程：</strong>人工智能基础、Python编程、机器学习原理、数据结构、数据库原理，夯实AI底层理论基础知识。</p>
                     </div>
                 </div>
                 <div class="education-item">
                     <div class="education-header">
                         <div>
-                            <span class="institution">XXX 学院（杭州）</span>
+                            <span class="institution">XXX学院（杭州）</span>
                         </div>
                     </div>
                     <div class="education-content">
-                        <p>系统修习大数据处理、深度学习入门等配套课程，自主完成 AI 小型实训作业。</p>
+                        <p>系统修习大数据处理、深度学习入门等配套课程，自主完成AI小型实训作业。</p>
                     </div>
                 </div>
             </div>
 
             <!-- 专业技能 -->
-            <div class="section">
+            <div id="skills" class="section">
                 <h2 class="section-title">
                     <i class="fas fa-code"></i>
                     专业技能
@@ -391,16 +579,16 @@
                             编程开发
                         </div>
                         <div class="skill-description">
-                            熟练使用 Python 进行 AI 脚本开发，掌握 Pandas、NumPy 数据处理框架，利用 Matplotlib 完成数据集可视化，独立编写 30+ 数据清洗与简易模型测试代码。
+                            熟练使用Python进行AI脚本开发，掌握Pandas、NumPy数据处理框架，利用Matplotlib完成数据集可视化，独立编写30+数据清洗与简易模型测试代码。
                         </div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-title">
                             <i class="fas fa-brain"></i>
-                            AI 模型应用
+                            AI模型应用
                         </div>
                         <div class="skill-description">
-                            精通主流开源大模型本地部署微调，熟练使用 LangChain 搭建知识库问答应用，落地 5 套轻量化 AI 提示词工程方案。
+                            精通主流开源大模型本地部署微调，熟练使用LangChain搭建知识库问答应用，落地5套轻量化AI提示词工程方案。
                         </div>
                     </div>
                     <div class="skill-item">
@@ -409,7 +597,7 @@
                             数据处理
                         </div>
                         <div class="skill-description">
-                            可独立完成结构化、非结构化数据标注与预处理，单次处理数据集最高 10 万条，数据规整准确率 96% 以上。
+                            可独立完成结构化、非结构化数据标注与预处理，单次处理数据集最高10万条，数据规整准确率96%以上。
                         </div>
                     </div>
                     <div class="skill-item">
@@ -418,14 +606,14 @@
                             工具与运维
                         </div>
                         <div class="skill-description">
-                            掌握 Linux 基础操作、MySQL 数据库运维，了解 PyTorch、TensorFlow 基础使用，适配 AI 项目环境部署调试。
+                            掌握Linux基础操作、MySQL数据库运维，了解PyTorch、TensorFlow基础使用，适配AI项目环境部署调试。
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- 工作经历 -->
-            <div class="section">
+            <div id="experience" class="section">
                 <h2 class="section-title">
                     <i class="fas fa-briefcase"></i>
                     工作经历
@@ -433,48 +621,99 @@
                 <div class="experience-item">
                     <div class="experience-header">
                         <div>
-                            <span class="company">XXX 互联网有限公司</span>
+                            <span class="company">XXX互联网有限公司</span>
                             <span class="position"> | 技术人员（杭州）</span>
                         </div>
                         <span class="date">2023.02-2023.04</span>
                     </div>
                     <div class="experience-content">
-                        <p>隶属人工智能事业部，配合团队落地 AI 落地类项目：</p>
+                        <p>隶属人工智能事业部，配合团队落地AI落地类项目：</p>
                         <ul>
-                            <li>数据优化：负责 AI 训练数据集清洗与标注，优化原始脏数据规则，减少无效训练数据 22%，助力模型测试精度提升 7%；</li>
-                            <li>团队协作：协同 5 人技术小组完成行业 AI 试用版调试，对接产品需求迭代提示词，按期完成 3 轮版本上线；</li>
-                            <li>问题攻坚：排查模型推理卡顿、接口报错等故障 10 余项，优化调用逻辑，AI 接口响应平均耗时缩短 18%；</li>
-                            <li>技能成长：在职期间自学轻量化模型蒸馏技术，考取 AI 应用工程师相关实训证书，掌握企业级 AI 项目落地流程。</li>
+                            <li><strong>数据优化：</strong>负责AI训练数据集清洗与标注，优化原始脏数据规则，减少无效训练数据22%，助力模型测试精度提升7%。</li>
+                            <li><strong>团队协作：</strong>协同5人技术小组完成行业AI试用版调试，对接产品需求迭代提示词，按期完成3轮版本上线。</li>
+                            <li><strong>问题攻坚：</strong>排查模型推理卡顿、接口报错等故障10余项，优化调用逻辑，AI接口响应平均耗时缩短18%。</li>
+                            <li><strong>技能成长：</strong>在职期间自学轻量化模型蒸馏技术，考取AI应用工程师相关实训证书，掌握企业级AI项目落地流程。</li>
                         </ul>
                     </div>
                 </div>
             </div>
 
             <!-- 项目经历 -->
-            <div class="section">
+            <div id="projects" class="section">
                 <h2 class="section-title">
                     <i class="fas fa-folder-open"></i>
                     项目经历
                 </h2>
                 <div class="project-item">
                     <div class="project-header">
-                        <span class="project-name">行业知识库 AI 问答系统项目（杭州）</span>
+                        <span class="project-name">行业知识库AI问答系统项目（杭州）</span>
                         <span class="project-role">项目组员</span>
                     </div>
                     <div class="project-content">
                         <ul>
-                            <li>参与行业文档素材爬取、文本拆分与向量库入库，整理行业资料 2 万+篇，搭建专属向量知识库；</li>
-                            <li>基于开源大模型搭配 LangChain 框架，优化检索问答逻辑，问答答案准确率由 75% 提升至 89%；</li>
-                            <li>配合前端完成接口联调，优化 AI 问答交互逻辑，项目顺利交付内部试用，支撑公司内部智能咨询场景落地。</li>
+                            <li>参与行业文档素材爬取、文本拆分与向量库入库，整理行业资料2万+篇，搭建专属向量知识库；</li>
+                            <li>基于开源大模型搭配LangChain框架，优化检索问答逻辑，问答答案准确率由75%提升至89%；</li>
+                            <li>配合前端完成接口联调，优化AI问答交互逻辑，项目顺利交付内部试用，支撑公司内部智能咨询场景落地。</li>
                         </ul>
                         <div class="keywords">
                             <span class="keyword">大模型微调</span>
                             <span class="keyword">向量数据库</span>
-                            <span class="keyword">RAG 检索</span>
+                            <span class="keyword">RAG检索</span>
                             <span class="keyword">提示词优化</span>
                             <span class="keyword">数据集处理</span>
                         </div>
                     </div>
+                </div>
+                <div class="project-item">
+                    <div class="project-header">
+                        <span class="project-name">AI客服机器人系统</span>
+                        <span class="project-role">核心开发者</span>
+                    </div>
+                    <div class="project-content">
+                        <ul>
+                            <li>设计并实现基于LLM的智能客服对话系统，支持多轮对话和上下文理解；</li>
+                            <li>构建企业级知识库检索模块，实现语义相似度匹配和知识问答；</li>
+                            <li>优化对话意图识别算法，准确率提升至92%，减少人工干预率40%。</li>
+                        </ul>
+                        <div class="keywords">
+                            <span class="keyword">对话系统</span>
+                            <span class="keyword">意图识别</span>
+                            <span class="keyword">知识库</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 证书荣誉 -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-award"></i>
+                    证书与荣誉
+                </h2>
+                <div class="certification-list">
+                    <div class="certification-item">
+                        <div class="certification-name">AI应用工程师实训证书</div>
+                        <div class="certification-issuer">2023年 | 工业和信息化部</div>
+                    </div>
+                    <div class="certification-item">
+                        <div class="certification-name">Python数据分析认证</div>
+                        <div class="certification-issuer">2022年 | 数据分析师协会</div>
+                    </div>
+                    <div class="certification-item">
+                        <div class="certification-name">Linux运维基础认证</div>
+                        <div class="certification-issuer">2022年 | 红帽认证</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 个人评价 -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-user"></i>
+                    个人评价
+                </h2>
+                <div class="self-assessment">
+                    <p>具有扎实的人工智能理论基础和丰富的实践经验，对AI技术充满热情。具备良好的学习能力和问题解决能力，能够快速掌握新技术并应用到实际项目中。工作态度认真负责，善于团队协作，具有良好的沟通能力和团队管理经验。对技术有持续的追求，乐于接受挑战，希望在AI领域不断成长和发展。</p>
                 </div>
             </div>
         </div>
@@ -482,7 +721,36 @@
         <!-- 底部 -->
         <div class="footer">
             <p>感谢您的阅读，期待与您的交流！</p>
+            <div class="footer-links">
+                <a href="index.html" target="_blank">电影推荐墙</a>
+                <a href="mailto:3072323235@qq.com">联系我</a>
+            </div>
         </div>
     </div>
+
+    <script>
+        // 返回顶部
+        const backToTop = document.getElementById('backToTop');
+        const progressBar = document.getElementById('progressBar');
+
+        window.addEventListener('scroll', () => {
+            // 返回顶部按钮
+            if (window.scrollY > 300) {
+                backToTop.style.display = 'flex';
+            } else {
+                backToTop.style.display = 'none';
+            }
+
+            // 进度条
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            progressBar.style.width = `${scrollPercent}%`;
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
 </body>
 </html>

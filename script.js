@@ -335,7 +335,7 @@ function createMovieCard(movie, isFavorite) {
     
     card.innerHTML = `
         <div class="movie-poster" data-poster="${movie.poster}">
-            <img src="${movie.poster}" alt="${movie.title}">
+            <img data-src="${movie.poster}" alt="${movie.title}" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600' fill='%231a1a1a'%3E%3Crect width='400' height='600' fill='%231a1a1a'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='%233d3d3d' font-size='14' font-family='serif'%3E${movie.title}%3C/text%3E%3C/svg%3E">
             <div class="movie-overlay">
                 <button class="play-btn" onclick="event.stopPropagation(); openGallery(${movie.id})">
                     <i class="fas fa-search-plus"></i>
@@ -385,6 +385,10 @@ function openModal(movie) {
     addToFavoritesBtn.classList.toggle('btn-secondary', isFavorite);
     addToFavoritesBtn.classList.toggle('btn-primary', !isFavorite);
 
+    // 更新点赞数
+    likeCount.textContent = likes[movie.id] || 0;
+    likeMovie.classList.remove('liked');
+
     // 显示弹窗
     modalOverlay.style.display = 'flex';
     document.body.style.overflow = 'hidden';
@@ -408,8 +412,22 @@ function openGallery(movieId) {
     
     if (galleryIndex !== -1) {
         galleryImage.src = movies[galleryIndex].poster;
+        updateGalleryInfo(movies);
         galleryOverlay.style.display = 'flex';
         document.body.style.overflow = 'hidden';
+    }
+}
+
+/**
+ * 更新画廊信息
+ */
+function updateGalleryInfo(movies) {
+    const galleryTitle = document.getElementById('galleryTitle');
+    const galleryIndexEl = document.getElementById('galleryIndex');
+    
+    if (galleryTitle && galleryIndexEl) {
+        galleryTitle.textContent = movies[galleryIndex].title;
+        galleryIndexEl.textContent = `${galleryIndex + 1}/${movies.length}`;
     }
 }
 
@@ -428,6 +446,7 @@ function showPrevImage() {
     const movies = filterAndSortMovies();
     galleryIndex = (galleryIndex - 1 + movies.length) % movies.length;
     galleryImage.src = movies[galleryIndex].poster;
+    updateGalleryInfo(movies);
 }
 
 /**
@@ -437,6 +456,7 @@ function showNextImage() {
     const movies = filterAndSortMovies();
     galleryIndex = (galleryIndex + 1) % movies.length;
     galleryImage.src = movies[galleryIndex].poster;
+    updateGalleryInfo(movies);
 }
 
 /**
@@ -560,8 +580,254 @@ function handleUrlParams() {
     }
 }
 
+// 留言数据
+let comments = [];
+
+// 点赞数据
+let likes = {};
+
+// DOM元素扩展
+const backToTop = document.getElementById('backToTop');
+const progressBar = document.getElementById('progressBar');
+const commentName = document.getElementById('commentName');
+const commentContent = document.getElementById('commentContent');
+const submitComment = document.getElementById('submitComment');
+const commentsList = document.getElementById('commentsList');
+const likeMovie = document.getElementById('likeMovie');
+const likeCount = document.getElementById('likeCount');
+
+/**
+ * 初始化留言板
+ */
+function initComments() {
+    // 从localStorage加载留言
+    const savedComments = localStorage.getItem('movieComments');
+    if (savedComments) {
+        comments = JSON.parse(savedComments);
+    } else {
+        // 初始化一些示例留言
+        comments = [
+            {
+                id: 1,
+                name: '星爷粉丝',
+                content: '星爷的电影百看不厌，每次看都有新感悟！',
+                time: '2024-01-15 10:30',
+                likes: 5
+            },
+            {
+                id: 2,
+                name: '喜剧爱好者',
+                content: '《喜剧之王》真的是笑中带泪，尹天仇的坚持让人感动。',
+                time: '2024-01-14 15:45',
+                likes: 12
+            },
+            {
+                id: 3,
+                name: '影迷小王',
+                content: '大话西游永远的神！那句"爱你一万年"太经典了！',
+                time: '2024-01-13 09:20',
+                likes: 28
+            }
+        ];
+        localStorage.setItem('movieComments', JSON.stringify(comments));
+    }
+    renderComments();
+}
+
+/**
+ * 渲染留言列表
+ */
+function renderComments() {
+    if (comments.length === 0) {
+        commentsList.innerHTML = '<p style="text-align: center; color: var(--text-secondary); padding: 2rem;">暂无留言，快来发表你的看法吧！</p>';
+        return;
+    }
+
+    commentsList.innerHTML = comments.map(comment => `
+        <div class="comment-item" data-id="${comment.id}">
+            <div class="comment-header">
+                <span class="comment-name">${comment.name}</span>
+                <span class="comment-time">${comment.time}</span>
+            </div>
+            <p class="comment-content">${comment.content}</p>
+            <div class="comment-actions">
+                <button onclick="likeComment(${comment.id})">
+                    <i class="fas fa-thumbs-up"></i> ${comment.likes}
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+/**
+ * 发表留言
+ */
+function submitCommentHandler() {
+    const name = commentName.value.trim();
+    const content = commentContent.value.trim();
+
+    if (!name || !content) {
+        showToast('请填写昵称和留言内容', 'error');
+        return;
+    }
+
+    const newComment = {
+        id: Date.now(),
+        name,
+        content,
+        time: new Date().toLocaleString('zh-CN'),
+        likes: 0
+    };
+
+    comments.unshift(newComment);
+    localStorage.setItem('movieComments', JSON.stringify(comments));
+    renderComments();
+
+    // 清空表单
+    commentName.value = '';
+    commentContent.value = '';
+
+    showToast('留言发表成功', 'success');
+}
+
+/**
+ * 点赞留言
+ */
+function likeComment(commentId) {
+    const comment = comments.find(c => c.id === commentId);
+    if (comment) {
+        comment.likes++;
+        localStorage.setItem('movieComments', JSON.stringify(comments));
+        renderComments();
+    }
+}
+
+/**
+ * 初始化点赞数据
+ */
+function initLikes() {
+    const savedLikes = localStorage.getItem('movieLikes');
+    if (savedLikes) {
+        likes = JSON.parse(savedLikes);
+    } else {
+        // 初始化电影点赞数
+        moviesData.forEach(movie => {
+            likes[movie.id] = Math.floor(Math.random() * 100) + 50;
+        });
+        localStorage.setItem('movieLikes', JSON.stringify(likes));
+    }
+}
+
+/**
+ * 电影点赞
+ */
+function handleLikeMovie() {
+    if (!currentMovie) return;
+
+    if (!likes[currentMovie.id]) {
+        likes[currentMovie.id] = 0;
+    }
+    likes[currentMovie.id]++;
+    localStorage.setItem('movieLikes', JSON.stringify(likes));
+    
+    likeCount.textContent = likes[currentMovie.id];
+    likeMovie.classList.add('liked');
+    
+    showToast('点赞成功！', 'success');
+}
+
+/**
+ * 图片懒加载
+ */
+function initLazyLoad() {
+    const lazyImages = document.querySelectorAll('.movie-poster img');
+    
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src || img.src;
+                img.classList.add('loaded');
+                observer.unobserve(img);
+            }
+        });
+    }, {
+        rootMargin: '50px'
+    });
+
+    lazyImages.forEach(img => {
+        if (img.dataset.src) {
+            imageObserver.observe(img);
+        } else {
+            img.classList.add('loaded');
+        }
+    });
+}
+
+/**
+ * 返回顶部
+ */
+function scrollToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+/**
+ * 页面滚动处理
+ */
+function handleScroll() {
+    // 显示/隐藏返回顶部按钮
+    if (window.scrollY > 300) {
+        backToTop.style.display = 'flex';
+    } else {
+        backToTop.style.display = 'none';
+    }
+
+    // 更新进度条
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = (scrollTop / docHeight) * 100;
+    progressBar.style.width = `${scrollPercent}%`;
+}
+
+/**
+ * 初始化事件监听
+ */
+function initEvents() {
+    // 留言提交
+    submitComment.addEventListener('click', submitCommentHandler);
+
+    // 点赞按钮
+    likeMovie.addEventListener('click', handleLikeMovie);
+
+    // 返回顶部
+    backToTop.addEventListener('click', scrollToTop);
+
+    // 页面滚动
+    window.addEventListener('scroll', handleScroll);
+}
+
+/**
+ * 更新弹窗点赞数
+ */
+function updateModalLikes() {
+    if (currentMovie) {
+        likeCount.textContent = likes[currentMovie.id] || 0;
+        likeMovie.classList.remove('liked');
+    }
+}
+
 // 页面加载完成后初始化
 document.addEventListener('DOMContentLoaded', () => {
     init();
     handleUrlParams();
+    initComments();
+    initLikes();
+    initLazyLoad();
+    initEvents();
 });
+
+// 导出函数供HTML调用
+window.likeComment = likeComment;
